@@ -1,0 +1,81 @@
+# 项目依赖包列表
+# Web框架
+fastapi
+uvicorn
+websockets
+websocket-client
+flask
+flask-cors
+werkzeug
+
+# HTTP客户端
+requests
+httpx
+
+# 深度学习相关
+torch
+torchaudio
+transformers
+flash_attn
+accelerate
+
+# 图像处理
+Pillow
+opencv-python
+
+# 视频处理
+decord
+ffmpeg-python
+av
+
+# 音频处理
+funasr
+soundfile
+librosa
+
+# 数值计算
+scipy
+numpy
+
+# LangChain相关
+langchain_huggingface
+langchain_core
+langgraph
+langchain_community
+chromadb
+langchain_chroma
+IPython
+langchain-openai
+
+# 其他依赖
+tiktoken
+sentence-transformers
+loguru
+volcengine
+addict
+datasets
+num2words
+python-socketio
+pydantic
+pydantic-v1
+pydantic-settings
+simplejson
+sortedcontainers
+torchcodec
+asr-decoder
+online_fbank
+hdbscan
+
+# Celery 任务队列
+celery
+redis
+kombu
+
+# 数据库
+sqlalchemy
+
+# 模型相关
+kimia-infer
+
+# 数值计算扩展
+scikit-learn

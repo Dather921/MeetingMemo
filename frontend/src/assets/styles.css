@@ -1,0 +1,1402 @@
+@import "tailwindcss/theme" layer(theme);
+@import "tailwindcss/preflight" layer(base);
+@import "tailwindcss/utilities" layer(utilities);
+
+/* Tailwind v4 自定义配置 - 使用 CSS 变量 */
+@theme {
+  /* 自定义颜色 */
+  --color-primary: #165DFF;
+  --color-secondary: #4E83FD;
+  --color-accent: #00D68F;
+  --color-danger: #FF5630;
+  --color-warning: #FFAB00;
+  --color-dark: #14142B;
+  --color-darkblue: #0F172A;
+
+  /* 自定义字体 */
+  --font-inter: 'Inter', sans-serif;
+}
+
+/* ========================================
+   主题响应式样式
+   ======================================== */
+
+/* 暗色主题文本颜色 */
+.dark .text-primary { color: rgba(255, 255, 255, 0.95); }
+.dark .text-secondary { color: rgba(255, 255, 255, 0.7); }
+.dark .text-tertiary { color: rgba(255, 255, 255, 0.5); }
+.dark .text-quaternary { color: rgba(255, 255, 255, 0.4); }
+
+/* 暗色主题背景 */
+.dark .bg-glass { background: rgba(30, 41, 59, 0.8); }
+.dark .bg-primary { background: rgba(255, 255, 255, 0.05); }
+.dark .bg-secondary { background: rgba(255, 255, 255, 0.08); }
+.dark .bg-tertiary { background: rgba(255, 255, 255, 0.12); }
+
+/* 暗色主题边框 */
+.dark .border { border-color: rgba(255, 255, 255, 0.1); }
+.dark .hover\:border:hover { border-color: rgba(255, 255, 255, 0.2); }
+
+/* 暗色主题主色 */
+.dark .text-primary { color: #3b82f6; }
+.dark .bg-primary\/20 { background: rgba(59, 130, 246, 0.2); }
+.dark .bg-primary\/5 { background: rgba(59, 130, 246, 0.05); }
+.dark .hover\:bg-primary\/20:hover { background: rgba(59, 130, 246, 0.2); }
+.dark .text-primary\/70 { color: rgba(255, 255, 255, 0.7); }
+.dark .text-primary\/80 { color: rgba(255, 255, 255, 0.8); }
+.dark .text-primary\/90 { color: rgba(255, 255, 255, 0.9); }
+.dark .text-white\/70 { color: rgba(255, 255, 255, 0.7); }
+.dark .text-white\/60 { color: rgba(255, 255, 255, 0.6); }
+.dark .text-white\/50 { color: rgba(255, 255, 255, 0.5); }
+.dark .text-white\/40 { color: rgba(255, 255, 255, 0.4); }
+.dark .bg-white\/5 { background: rgba(255, 255, 255, 0.05); }
+.dark .bg-white\/10 { background: rgba(255, 255, 255, 0.1); }
+.dark .hover\:bg-white\/10:hover { background: rgba(255, 255, 255, 0.1); }
+.dark .hover\:bg-white\/20:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* 暗色主题强调色 */
+.dark .text-accent { color: #8b5cf6; }
+.dark .bg-accent\/20 { background: rgba(139, 92, 246, 0.2); }
+.dark .text-warning { color: #f59e0b; }
+
+/* ========================================
+   亮色主题 - 现代专业风格（优雅商务）
+   ======================================== */
+
+/* 亮色主题文本颜色 - 更有层次感的深灰系 */
+.light .text-primary { color: #0f172a; }
+.light .text-secondary { color: #334155; }
+.light .text-tertiary { color: #64748b; }
+.light .text-quaternary { color: #94a3b8; }
+
+/* 亮色主题白色文本覆盖 - 转为深色 */
+.light .text-white { color: #0f172a !important; }
+.light .text-white\/95 { color: rgba(15, 23, 42, 0.95) !important; }
+.light .text-white\/90 { color: rgba(15, 23, 42, 0.90) !important; }
+.light .text-white\/80 { color: rgba(15, 23, 42, 0.80) !important; }
+.light .text-white\/70 { color: rgba(15, 23, 42, 0.70) !important; }
+.light .text-white\/60 { color: rgba(15, 23, 42, 0.60) !important; }
+.light .text-white\/50 { color: rgba(15, 23, 42, 0.50) !important; }
+.light .text-white\/40 { color: rgba(15, 23, 42, 0.40) !important; }
+.light .text-white\/30 { color: rgba(15, 23, 42, 0.30) !important; }
+.light .text-white\/20 { color: rgba(15, 23, 42, 0.20) !important; }
+.light .text-white\/10 { color: rgba(15, 23, 42, 0.10) !important; }
+.light .text-white\/5 { color: rgba(15, 23, 42, 0.05) !important; }
+
+/* 亮色主题背景 - 柔和的浅色系 */
+.light .bg-glass { background: rgba(255, 255, 255, 0.98); }
+.light .bg-primary { background: #fafbfc; }
+.light .bg-secondary { background: #f1f5f9; }
+.light .bg-tertiary { background: #e2e8f0; }
+
+/* 亮色主题边框 - 精致的灰色系 */
+.light .border { border-color: #e2e8f0; }
+.light .hover\:border:hover { border-color: #cbd5e1; }
+
+/* 亮色主题主色 - 现代蓝色（更具科技感） */
+.light .text-primary { color: #0369a1; }
+.light .bg-primary\/20 { background: rgba(3, 105, 161, 0.1); }
+.light .bg-primary\/5 { background: rgba(3, 105, 161, 0.05); }
+.light .hover\:bg-primary\/20:hover { background: rgba(3, 105, 161, 0.15); }
+.light .text-primary\/70 { color: #0284c7; }
+.light .text-primary\/80 { color: #0369a1; }
+.light .text-primary\/90 { color: #075985; }
+
+/* 亮色主题深色系（增强对比度） */
+.light .text-black\/90 { color: rgba(15, 23, 42, 0.92); }
+.light .text-black\/80 { color: rgba(15, 23, 42, 0.82); }
+.light .text-black\/70 { color: rgba(15, 23, 42, 0.72); }
+.light .text-black\/60 { color: rgba(15, 23, 42, 0.62); }
+.light .text-black\/50 { color: rgba(15, 23, 42, 0.52); }
+.light .text-black\/40 { color: rgba(15, 23, 42, 0.42); }
+.light .bg-black\/5 { background: rgba(15, 23, 42, 0.03); }
+.light .bg-black\/10 { background: rgba(15, 23, 42, 0.06); }
+.light .hover\:bg-black\/5:hover { background: rgba(15, 23, 42, 0.06); }
+
+/* 亮色主题强调色 - 更现代的配色 */
+.light .text-accent { color: #0891b2; }
+.light .bg-accent\/20 { background: rgba(8, 145, 178, 0.1); }
+.light .text-warning { color: #ea580c; }
+
+/* 通用 hover 类 - 亮色主题特定（更细腻的交互反馈） */
+.light .hover\:bg-white\/5:hover { background: rgba(15, 23, 42, 0.04); }
+.light .hover\:bg-white\/10:hover { background: rgba(15, 23, 42, 0.08); }
+
+/* 亮色主题渐变背景 */
+.light .bg-gradient-blue {
+  background: linear-gradient(135deg, #0369a1 0%, #0891b2 100%);
+}
+
+.light .bg-gradient-dark {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+.light .text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(90deg, #0369a1, #0891b2);
+}
+
+/* 基础自定义类（不在 @layer 中，避免循环引用） */
+.bg-gradient-blue {
+  background: linear-gradient(135deg, #165DFF 0%, #4E83FD 100%);
+}
+
+.bg-gradient-dark {
+  background: linear-gradient(135deg, #14142B 0%, #0F172A 100%);
+}
+
+.bg-gradient {
+  background: var(--bg-gradient);
+}
+
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(90deg, #165DFF, #4E83FD);
+}
+
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.glass-effect {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+}
+
+/* 亮色主题玻璃态效果 - 更通透的设计 */
+.light .glass-effect {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.text-shadow {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 亮色主题文本阴影 - 更细腻的效果 */
+.light .text-shadow {
+  text-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+/* 自定义工具类 - 使用 @apply 现在可以引用上面的类 */
+@layer utilities {
+  .content-auto {
+    content-visibility: auto;
+  }
+
+  /* 暗色主题按钮 */
+  .dark .btn-primary {
+    @apply text-white font-medium py-3 px-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2;
+    background: linear-gradient(135deg, #165DFF 0%, #4E83FD 100%);
+  }
+
+  .dark .btn-secondary {
+    @apply bg-white font-medium py-3 px-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 flex items-center justify-center gap-2;
+    color: #165DFF;
+  }
+
+  /* 亮色主题按钮 - 更精致的样式 */
+  .light .btn-primary {
+    @apply text-white font-medium py-3 px-8 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2;
+    background: linear-gradient(135deg, #0369a1 0%, #0891b2 100%);
+    box-shadow: 0 4px 14px rgba(3, 105, 161, 0.3);
+  }
+
+  .light .btn-primary:hover {
+    box-shadow: 0 6px 20px rgba(3, 105, 161, 0.4);
+    transform: translateY(-1px);
+  }
+
+  .light .btn-secondary {
+    @apply bg-white font-medium py-3 px-8 rounded-lg shadow-sm hover:shadow-md transition-all duration-300 border flex items-center justify-center gap-2;
+    color: #0369a1;
+    border-color: #e2e8f0;
+    background: #fafbfc;
+  }
+
+  .light .btn-secondary:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+  }
+
+  /* 暗色主题卡片 */
+  .dark .stat-card {
+    background: rgba(255, 255, 255, 0.1);
+    @apply backdrop-blur-md rounded-xl p-5 border border-white/20 shadow-lg;
+  }
+
+  .dark .feature-card {
+    @apply bg-white rounded-xl p-6 shadow-lg border border-gray-100 h-full flex flex-col;
+    transition: all 0.3s ease;
+  }
+
+  .dark .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  /* 亮色主题卡片 - 更现代的卡片设计 */
+  .light .stat-card {
+    background: rgba(255, 255, 255, 0.9);
+    @apply backdrop-blur-sm rounded-xl p-5 border border-gray-200 shadow-sm;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+
+  .light .feature-card {
+    @apply rounded-xl p-6 shadow-sm border h-full flex flex-col;
+    background: rgba(255, 255, 255, 0.95);
+    border-color: #e2e8f0;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    transition: all 0.3s ease;
+  }
+
+  .light .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.08);
+    border-color: #cbd5e1;
+  }
+}
+
+/* 自定义动画 */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 5px rgba(22, 93, 255, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(22, 93, 255, 0.8);
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* 粒子背景样式 */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.3);
+  animation: float 20s ease-in-out infinite;
+}
+
+/* 亮色主题粒子 - 柔和的蓝色系 */
+.light .particle {
+  background-color: rgba(3, 105, 161, 0.15);
+}
+
+/* 亮色主题滚动条 */
+.light ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.light ::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.5);
+  border-radius: 4px;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.6);
+}
+
+/* 亮色主题输入框样式 */
+.light input::placeholder,
+.light textarea::placeholder {
+  color: rgba(100, 116, 139, 0.6);
+}
+
+.light input:focus,
+.light textarea:focus {
+  outline: none;
+  border-color: #94a3b8;
+  box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.1);
+}
+
+/* 亮色主题卡片悬停效果增强 */
+.light .card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.light .card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12), 0 4px 8px rgba(15, 23, 42, 0.08);
+  border-color: #cbd5e1;
+}
+
+/* 亮色主题链接样式 */
+.light a {
+  color: #0369a1;
+  transition: color 0.2s ease;
+}
+
+.light a:hover {
+  color: #0891b2;
+}
+
+/* 亮色主题代码块样式 */
+.light pre,
+.light code {
+  background: rgba(241, 245, 249, 0.8);
+  border: 1px solid #e2e8f0;
+}
+
+/* 亮色主题表格样式 */
+.light table {
+  border-color: #e2e8f0;
+}
+
+.light th {
+  background: rgba(241, 245, 249, 0.8);
+  color: #0f172a;
+}
+
+.light tr:hover {
+  background: rgba(241, 245, 249, 0.5);
+}
+
+/* 亮色主题状态颜色系统 */
+.light .bg-success { background: rgba(5, 150, 105, 0.1); }
+.light .bg-success\/20 { background: rgba(5, 150, 105, 0.15); }
+.light .text-success { color: #059669; }
+.light .border-success { border-color: rgba(5, 150, 105, 0.3); }
+
+.light .bg-info { background: rgba(3, 105, 161, 0.1); }
+.light .bg-info\/20 { background: rgba(3, 105, 161, 0.15); }
+.light .text-info { color: #0369a1; }
+.light .border-info { border-color: rgba(3, 105, 161, 0.3); }
+
+.light .bg-warning { background: rgba(234, 88, 12, 0.1); }
+.light .bg-warning\/20 { background: rgba(234, 88, 12, 0.15); }
+.light .text-warning { color: #ea580c; }
+.light .border-warning { border-color: rgba(234, 88, 12, 0.3); }
+
+.light .bg-danger { background: rgba(220, 38, 38, 0.1); }
+.light .bg-danger\/20 { background: rgba(220, 38, 38, 0.15); }
+.light .text-danger { color: #dc2626; }
+.light .border-danger { border-color: rgba(220, 38, 38, 0.3); }
+
+/* 亮色主题背景渐变 */
+.light .bg-hero-gradient {
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+}
+
+.light .bg-section-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
+
+/* 亮色主题文本选择颜色 */
+.light ::selection {
+  background: rgba(3, 105, 161, 0.2);
+  color: #0f172a;
+}
+
+.light ::-moz-selection {
+  background: rgba(3, 105, 161, 0.2);
+  color: #0f172a;
+}
+
+/* 亮色主题焦点环 */
+.light .focus-ring:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.15);
+}
+
+.light .focus-ring-primary:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.25);
+}
+
+/* 亮色主题图标颜色覆盖 - 确保图标可见 */
+.light i[class*="fa-"],
+.light i[class*="fas "],
+.light i[class*="far "],
+.light i[class*="fab "] {
+  color: inherit;
+}
+
+/* 亮色主题边框颜色覆盖 */
+.light .border-white\/10 { border-color: rgba(15, 23, 42, 0.1) !important; }
+.light .border-white\/20 { border-color: rgba(15, 23, 42, 0.2) !important; }
+.light .border-white\/30 { border-color: rgba(15, 23, 42, 0.3) !important; }
+
+/* 亮色主题背景覆盖 - 白色背景转为浅色 */
+.light .bg-white\/5 { background: rgba(15, 23, 42, 0.03) !important; }
+.light .bg-white\/10 { background: rgba(15, 23, 42, 0.06) !important; }
+.light .bg-white\/20 { background: rgba(15, 23, 42, 0.12) !important; }
+
+/* 亮色主题 hover 效果覆盖 */
+.light .hover\:text-white:hover { color: #0f172a !important; }
+.light .hover\:text-white\/80:hover { color: rgba(15, 23, 42, 0.80) !important; }
+.light .hover\:text-white\/70:hover { color: rgba(15, 23, 42, 0.70) !important; }
+.light .hover\:text-white\/60:hover { color: rgba(15, 23, 42, 0.60) !important; }
+
+/* 亮色主题占位符颜色 */
+.light ::placeholder {
+  color: rgba(100, 116, 139, 0.6) !important;
+}
+.light ::-webkit-input-placeholder {
+  color: rgba(100, 116, 139, 0.6) !important;
+}
+.light ::-moz-placeholder {
+  color: rgba(100, 116, 139, 0.6) !important;
+}
+
+/* 亮色主题黑色背景覆盖 - 转为浅色或白色半透明 */
+.light .bg-black { background: rgba(15, 23, 42, 0.98) !important; }
+.light .bg-black\/5 { background: rgba(15, 23, 42, 0.03) !important; }
+.light .bg-black\/10 { background: rgba(15, 23, 42, 0.06) !important; }
+.light .bg-black\/20 { background: rgba(15, 23, 42, 0.12) !important; }
+.light .bg-black\/30 { background: rgba(15, 23, 42, 0.18) !important; }
+.light .bg-black\/40 { background: rgba(15, 23, 42, 0.24) !important; }
+.light .bg-black\/50 { background: rgba(255, 255, 255, 0.7) !important; }
+.light .bg-black\/60 { background: rgba(255, 255, 255, 0.8) !important; }
+.light .bg-black\/70 { background: rgba(255, 255, 255, 0.85) !important; }
+.light .bg-black\/80 { background: rgba(255, 255, 255, 0.9) !important; }
+.light .bg-black\/90 { background: rgba(255, 255, 255, 0.95) !important; }
+
+/* 亮色主题黑色背景 hover 效果 */
+.light .hover\:bg-black\/80:hover { background: rgba(255, 255, 255, 0.9) !important; }
+.light .hover\:bg-black\/60:hover { background: rgba(255, 255, 255, 0.8) !important; }
+
+/* 亮色主题渐变背景 - 转为浅色渐变 */
+.light .bg-gradient {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%) !important;
+}
+
+/* 亮色主题侧边栏背景 */
+.light .bg-sidebar {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-right: 1px solid #e2e8f0 !important;
+}
+
+/* 亮色主题标签（tag）样式 */
+.light .tag {
+  border: 1px solid #e2e8f0 !important;
+}
+
+/* ========================================
+   亮色主题主页 - 清新明亮风格
+   ======================================== */
+
+/* 亮色主题背景覆盖 - 替换暗色背景为清新背景 */
+.light #dashboard,
+.light #system-status,
+.light section[class*="bg-dark"],
+.light section[class*="bg-gradient"] {
+  background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%) !important;
+}
+
+/* 亮色主题英雄区域 - 明亮的渐变背景 */
+.light section:first-child {
+  background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 50%, #e0f2fe 100%) !important;
+}
+
+/* 亮色主题卡片 - 更清新的设计 */
+.light .stat-card {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(186, 230, 253, 0.5) !important;
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.08), 0 1px 3px rgba(14, 165, 233, 0.05) !important;
+}
+
+.light .stat-card:hover {
+  background: rgba(255, 255, 255, 1) !important;
+  border-color: rgba(125, 211, 252, 0.6) !important;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.12), 0 2px 6px rgba(14, 165, 233, 0.08) !important;
+  transform: translateY(-2px);
+}
+
+/* 亮色主题状态卡片图标背景 - 更柔和清新的颜色 */
+.light .bg-green-500\/20 {
+  background: rgba(34, 197, 94, 0.15) !important;
+}
+
+.light .bg-blue-500\/20 {
+  background: rgba(59, 130, 246, 0.15) !important;
+}
+
+.light .bg-purple-500\/20 {
+  background: rgba(168, 85, 247, 0.15) !important;
+}
+
+.light .bg-red-500\/20 {
+  background: rgba(239, 68, 68, 0.15) !important;
+}
+
+.light .bg-indigo-500\/20 {
+  background: rgba(99, 102, 241, 0.15) !important;
+}
+
+.light .bg-primary\/10 {
+  background: rgba(14, 165, 233, 0.12) !important;
+}
+
+.light .bg-accent\/10 {
+  background: rgba(6, 182, 212, 0.12) !important;
+}
+
+.light .bg-warning\/10 {
+  background: rgba(251, 146, 60, 0.12) !important;
+}
+
+.light .bg-danger\/10 {
+  background: rgba(251, 113, 133, 0.12) !important;
+}
+
+/* 亮色主题功能卡片 */
+.light .feature-card {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(186, 230, 253, 0.4) !important;
+  box-shadow: 0 1px 4px rgba(14, 165, 233, 0.06) !important;
+}
+
+.light .feature-card:hover {
+  background: rgba(255, 255, 255, 1) !important;
+  border-color: rgba(125, 211, 252, 0.5) !important;
+  box-shadow: 0 8px 16px rgba(14, 165, 233, 0.1) !important;
+}
+
+/* 亮色主题图标颜色 - 更鲜艳明亮 */
+.light .text-green-400 {
+  color: #22c55e !important;
+}
+
+.light .text-blue-400 {
+  color: #3b82f6 !important;
+}
+
+.light .text-purple-400 {
+  color: #a855f7 !important;
+}
+
+.light .text-red-400 {
+  color: #ef4444 !important;
+}
+
+.light .text-indigo-400 {
+  color: #6366f1 !important;
+}
+
+/* 亮色主题渐变文字 - 改为纯色 */
+.light .text-gradient {
+  background: none !important;
+  background-clip: unset !important;
+  -webkit-background-clip: unset !important;
+  color: #0ea5e9 !important;
+}
+
+/* 亮色主题标题文字 - 更深的对比度 */
+.light h1, .light h2, .light h3 {
+  color: #0c4a6e !important;
+}
+
+.light .text-3xl {
+  color: #0c4a6e !important;
+}
+
+/* 亮色主题副标题 - 更明亮的颜色 */
+.light .text-white\/70 {
+  color: #0e7490 !important;
+}
+
+.light .text-white\/60 {
+  color: #0891b2 !important;
+}
+
+/* 亮色主题按钮 - 更清新的样式 */
+.light .btn-primary {
+  background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%) !important;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35) !important;
+}
+
+.light .btn-primary:hover {
+  background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%) !important;
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45) !important;
+}
+
+/* 亮色主题装饰元素 */
+.light .animate-pulse-slow {
+  animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-slow-light {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.02);
+  }
+}
+
+.light .animate-pulse-slow {
+  animation-name: pulse-slow-light !important;
+}
+
+/* 亮色主题发光效果 - 更柔和的光晕 */
+.light .animate-glow {
+  animation: glow-light 2s ease-in-out infinite alternate !important;
+}
+
+@keyframes glow-light {
+  0% {
+    box-shadow: 0 0 8px rgba(14, 165, 233, 0.4), 0 0 16px rgba(14, 165, 233, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 12px rgba(14, 165, 233, 0.6), 0 0 24px rgba(14, 165, 233, 0.3);
+  }
+}
+
+/* 亮色主题标签颜色 - 更清新的配色 */
+.light .text-primary {
+  color: #0284c7 !important;
+}
+
+.light .text-accent {
+  color: #0891b2 !important;
+}
+
+.light .text-warning {
+  color: #f97316 !important;
+}
+
+.light .text-danger {
+  color: #ef4444 !important;
+}
+
+.light .text-purple-500 {
+  color: #a855f7 !important;
+}
+
+.light .text-blue-500 {
+  color: #3b82f6 !important;
+}
+
+/* 亮色主题背景区块 - 更有层次感 */
+.light section {
+  position: relative;
+}
+
+.light section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(186, 230, 253, 0.03) 0%, rgba(125, 211, 252, 0.05) 100%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 亮色主题粒子背景 - 更清新的颜色 */
+.light .particle {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(6, 182, 212, 0.06)) !important;
+  box-shadow: 0 0 10px rgba(14, 165, 233, 0.1);
+}
+
+/* 亮色主题分隔线 - 更柔和的颜色 */
+.light .border-b,
+.light .border-t {
+  border-color: rgba(186, 230, 253, 0.3) !important;
+}
+
+/* 亮色主题输入框 - 更清新的样式 */
+.light input[type="text"],
+.light input[type="search"],
+.light textarea {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(186, 230, 253, 0.4) !important;
+  color: #0c4a6e !important;
+}
+
+.light input[type="text"]:focus,
+.light input[type="search"]:focus,
+.light textarea:focus {
+  border-color: #0ea5e9 !important;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15), 0 1px 3px rgba(14, 165, 233, 0.1) !important;
+  background: rgba(255, 255, 255, 1) !important;
+}
+
+/* 亮色主题文本阴影 - 更清晰的文字 */
+.light .text-shadow {
+  text-shadow: 0 1px 2px rgba(12, 74, 110, 0.05) !important;
+}
+
+/* 亮色主题卡片描述文字 */
+.light .feature-card p {
+  color: #475569 !important;
+}
+
+/* 亮色主题数字/统计数据 */
+.light .stat-card h3 {
+  color: #0c4a6e !important;
+}
+
+.light .stat-card .text-white\/60 {
+  color: #475569 !important;
+}
+
+/* 亮色主题侧边栏和导航 */
+.light .bg-sidebar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.98) 100%) !important;
+}
+
+/* 亮色主题标签文字 */
+.light .tag {
+  color: #0c4a6e !important;
+  background: rgba(14, 165, 233, 0.08) !important;
+}
+
+.light .tag.bg-primary\/20 {
+  background: rgba(14, 165, 233, 0.15) !important;
+  color: #0369a1 !important;
+}
+
+/* 亮色主题图标容器 */
+.light .stat-card .w-10 {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(6, 182, 212, 0.08)) !important;
+}
+
+/* 亮色主题滚动区域 */
+.light main {
+  background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+}
+
+/* 亮色主题 Footer */
+.light footer {
+  background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%) !important;
+  border-top: 1px solid rgba(186, 230, 253, 0.3) !important;
+}
+
+/* ========================================
+   亮色主题 - MeetingList 页面
+   ======================================== */
+
+/* 亮色主题会议列表页面背景 */
+.light .bg-gradient-dark {
+  background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 50%, #e0f2fe 100%) !important;
+}
+
+/* 亮色主题会议卡片 */
+.light .meeting-card {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(186, 230, 253, 0.4) !important;
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.06) !important;
+  transition: all 0.3s ease;
+}
+
+.light .meeting-card:hover {
+  background: rgba(255, 255, 255, 1) !important;
+  border-color: rgba(125, 211, 252, 0.6) !important;
+  box-shadow: 0 8px 16px rgba(14, 165, 233, 0.12), 0 2px 6px rgba(14, 165, 233, 0.08) !important;
+  transform: translateY(-4px);
+}
+
+/* 亮色主题搜索和筛选区域 */
+.light .glass-effect {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(186, 230, 253, 0.4) !important;
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.06) !important;
+}
+
+/* 亮色主题会议卡片标题 */
+.light .meeting-card h3 {
+  color: #0c4a6e !important;
+}
+
+.light .meeting-card .text-white\/50 {
+  color: #64748b !important;
+}
+
+.light .meeting-card .text-white\/60 {
+  color: #475569 !important;
+}
+
+.light .meeting-card .text-white\/70 {
+  color: #334155 !important;
+}
+
+/* 亮色主题会议状态标签 */
+.light .bg-accent\/20 {
+  background: rgba(34, 197, 94, 0.15) !important;
+}
+
+.light .text-accent {
+  color: #16a34a !important;
+}
+
+.light .bg-primary\/20 {
+  background: rgba(14, 165, 233, 0.15) !important;
+}
+
+.light .text-primary {
+  color: #0284c7 !important;
+}
+
+/* 亮色主题空状态 */
+.light .text-white\/20 {
+  color: rgba(100, 116, 139, 0.3) !important;
+}
+
+/* 亮色主题筛选按钮 */
+.light .bg-white\/10 {
+  background: rgba(14, 165, 233, 0.08) !important;
+  border-color: rgba(186, 230, 253, 0.3) !important;
+}
+
+.light .bg-primary\/30 {
+  background: rgba(14, 165, 233, 0.2) !important;
+}
+
+/* 亮色主题分页按钮 */
+.light .text-white\/60 {
+  color: #475569 !important;
+}
+
+/* 亮色主题会议摘要区域 */
+.light .meeting-card .bg-white\/5 {
+  background: rgba(241, 245, 249, 0.6) !important;
+}
+
+/* 亮色主题标签 */
+.light .meeting-card .bg-white\/10 {
+  background: rgba(14, 165, 233, 0.08) !important;
+  color: #0369a1 !important;
+}
+
+/* ========================================
+   亮色主题 - MeetingPlayback 页面
+   ======================================== */
+
+/* 亮色主题回看页面背景 */
+.light .bg-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%) !important;
+}
+
+/* 亮色主题玻璃容器 */
+.light .glass-effect {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(186, 230, 253, 0.4) !important;
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.06) !important;
+}
+
+/* 亮色主题标签页激活状态 */
+.light .border-b-2 {
+  border-color: #0ea5e9 !important;
+}
+
+.light .bg-primary\/5 {
+  background: rgba(14, 165, 233, 0.08) !important;
+}
+
+/* 亮色主题会议信息区域 */
+.light .bg-white\/5 {
+  background: rgba(241, 245, 249, 0.6) !important;
+}
+
+/* 亮色主题总结内容卡片 */
+.light .summary-content .bg-white\/5 {
+  background: rgba(248, 250, 252, 0.8) !important;
+  border: 1px solid rgba(186, 230, 253, 0.3) !important;
+}
+
+/* 亮色主题关键讨论卡片 */
+.light .key-discussion .bg-white\/5 {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(186, 230, 253, 0.3) !important;
+}
+
+/* 亮色主题时间线事件 */
+.light .timeline-event {
+  background: rgba(248, 250, 252, 0.8) !important;
+  border: 1px solid rgba(186, 230, 253, 0.3) !important;
+}
+
+.light .timeline-event:hover {
+  background: rgba(241, 245, 249, 0.9) !important;
+  border-color: rgba(125, 211, 252, 0.4) !important;
+}
+
+/* 亮色主题讨论结果卡片 */
+.light .discussion-results .bg-green-500\/5 {
+  background: rgba(34, 197, 94, 0.08) !important;
+  border-color: rgba(34, 197, 94, 0.2) !important;
+}
+
+.light .discussion-results .bg-yellow-500\/5 {
+  background: rgba(251, 191, 36, 0.08) !important;
+  border-color: rgba(251, 191, 36, 0.2) !important;
+}
+
+.light .discussion-results .bg-orange-500\/5 {
+  background: rgba(251, 146, 60, 0.08) !important;
+  border-color: rgba(251, 146, 60, 0.2) !important;
+}
+
+/* 亮色主题聊天消息 */
+.light .chat-content .bg-white\/5 {
+  background: rgba(248, 250, 252, 0.8) !important;
+  border: 1px solid rgba(186, 230, 253, 0.3) !important;
+}
+
+.light .chat-content .bg-accent\/20 {
+  background: rgba(14, 165, 233, 0.12) !important;
+}
+
+.light .chat-content .bg-primary\/20 {
+  background: rgba(248, 250, 252, 0.9) !important;
+  border: 1px solid rgba(186, 230, 253, 0.3) !important;
+}
+
+/* 亮色主题聊天输入框 */
+.light input[type="text"] {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(186, 230, 253, 0.4) !important;
+  color: #0c4a6e !important;
+}
+
+.light input[type="text"]:focus {
+  border-color: #0ea5e9 !important;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15), 0 1px 3px rgba(14, 165, 233, 0.1) !important;
+  background: rgba(255, 255, 255, 1) !important;
+}
+
+.light input::placeholder {
+  color: rgba(100, 116, 139, 0.6) !important;
+}
+
+/* 亮色主题视频播放器容器 */
+.light .video-content {
+  background: rgba(15, 23, 42, 0.02) !important;
+  border-radius: 8px;
+}
+
+/* 亮色主题视频预览卡片 */
+.light .video-preview {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 2px solid rgba(186, 230, 253, 0.4) !important;
+}
+
+.light .video-preview:hover {
+  border-color: rgba(125, 211, 252, 0.6) !important;
+}
+
+/* 亮色主题逐字稿段落 */
+.light .transcript-content .hover\:bg-white\/5:hover {
+  background: rgba(241, 245, 249, 0.8) !important;
+  border-color: rgba(186, 230, 253, 0.3) !important;
+}
+
+.light .transcript-content .border-transparent {
+  border-color: rgba(186, 230, 253, 0.2) !important;
+}
+
+/* 亮色主题说话人标签 */
+.light .speaker-badge {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(6, 182, 212, 0.1)) !important;
+  color: #0369a1 !important;
+}
+
+/* 亮色主题时间戳 */
+.light .text-primary\/70 {
+  color: #0284c7 !important;
+}
+
+.light .bg-primary\/10 {
+  background: rgba(14, 165, 233, 0.12) !important;
+}
+
+/* 亮色主题底部操作栏 */
+.light .bottom-bar {
+  background: rgba(248, 250, 252, 0.9) !important;
+  border-top: 1px solid rgba(186, 230, 253, 0.3) !important;
+}
+
+/* 亮色主题高亮状态 */
+.light .highlight {
+  background: rgba(14, 165, 233, 0.15) !important;
+  border-color: rgba(14, 165, 233, 0.3) !important;
+}
+
+/* ========================================
+   亮色主题 - VideoPlayer 组件优化
+   ======================================== */
+
+/* 亮色主题视频容器背景 */
+.light .video-player-container {
+  background: rgba(15, 23, 42, 0.02) !important;
+  border-radius: 8px;
+}
+
+/* 亮色主题视频背景 */
+.light .video-player-container video {
+  background: #000 !important;
+}
+
+/* 亮色主题播放按钮覆盖层 */
+.light .video-player-container .bg-black\/40 {
+  background: rgba(15, 23, 42, 0.3) !important;
+}
+
+.light .video-player-container .bg-black\/0 {
+  background: transparent !important;
+}
+
+/* 亮色主题大播放按钮 */
+.light .video-player-container button[class*="bg-primary\/20"] {
+  background: rgba(14, 165, 233, 0.25) !important;
+}
+
+.light .video-player-container button[class*="bg-primary\/20"]:hover {
+  background: rgba(14, 165, 233, 0.35) !important;
+}
+
+.light .video-player-container button[class*="text-primary"] {
+  color: #0284c7 !important;
+}
+
+/* 亮色主题暂停按钮 */
+.light .video-player-container button[class*="bg-black\/60"] {
+  background: rgba(15, 23, 42, 0.6) !important;
+}
+
+.light .video-player-container button[class*="bg-black\/60"]:hover {
+  background: rgba(15, 23, 42, 0.75) !important;
+}
+
+.light .video-player-container button[class*="text-white"] {
+  color: #ffffff !important;
+}
+
+/* 亮色主题视频标题文字 */
+.light .video-player-container .text-white\/60 {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.light .video-player-container .text-white\/40 {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* 亮色主题控制栏背景 */
+.light .video-player-container .bg-gradient-to-t {
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.85), transparent) !important;
+}
+
+/* 亮色主题进度条 */
+.light .video-player-container .bg-white\/20 {
+  background: rgba(255, 255, 255, 0.3) !important;
+}
+
+.light .video-player-container .bg-white\/30 {
+  background: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* 亮色主题进度条已播放部分 */
+.light .video-player-container .bg-primary {
+  background: #0ea5e9 !important;
+}
+
+/* 亮色主题进度条滑块 */
+.light .video-player-container .bg-primary.rounded-full {
+  background: #0ea5e9 !important;
+}
+
+/* 亮色主题控制按钮图标 */
+.light .video-player-container .text-white\/70 {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.light .video-player-container .text-white\/70:hover {
+  color: #ffffff !important;
+}
+
+/* 亮色主题主播放按钮 */
+.light .video-player-container .bg-primary {
+  background: #0ea5e9 !important;
+}
+
+.light .video-player-container .bg-primary:hover {
+  background: #0284c7 !important;
+}
+
+.light .video-player-container .text-white {
+  color: #ffffff !important;
+}
+
+/* 亮色主题音量控制背景 */
+.light .video-player-container .bg-white\/20 {
+  background: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* 亮色主题音量进度 */
+.light .video-player-container .bg-white\/70 {
+  background: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* 亮色主题时间显示 */
+.light .video-player-container .text-white\/70.font-mono {
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* ========================================
+   亮色主题 - LiveMonitor 页面
+   ======================================== */
+
+/* 亮色主题监控页面背景 */
+.light .bg-dark {
+  background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%) !important;
+}
+
+.light .bg-darkblue {
+  background: rgba(241, 245, 249, 0.5) !important;
+}
+
+/* 亮色主题侧边栏 */
+.light .bg-sidebar {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-right: 1px solid rgba(186, 230, 253, 0.3) !important;
+}
+
+/* 亮色主题摄像头列表项 */
+.light .camera-item {
+  background: rgba(255, 255, 255, 0.8) !important;
+  border: 1px solid rgba(186, 230, 253, 0.3) !important;
+}
+
+.light .camera-item:hover {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(125, 211, 252, 0.5) !important;
+}
+
+/* 亮色主题摄像头卡片 */
+.light .camera-card {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(186, 230, 253, 0.3) !important;
+}
+
+/* 亮色主题视频标签 */
+.light .bg-black\/50 {
+  background: rgba(15, 23, 42, 0.7) !important;
+  backdrop-filter: blur(8px);
+}
+
+/* 亮色主题字幕容器 */
+.light .subtitle-container {
+  background: rgba(15, 23, 42, 0.85) !important;
+  backdrop-filter: blur(10px);
+}
+
+/* 亮色主题控制按钮 */
+.light .control-btn {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(186, 230, 253, 0.4) !important;
+  color: #0c4a6e !important;
+}
+
+.light .control-btn:hover {
+  background: rgba(255, 255, 255, 1) !important;
+  border-color: rgba(125, 211, 252, 0.6) !important;
+}
+
+/* 亮色主题实时转录项 */
+.light .transcript-item {
+  background: rgba(248, 250, 252, 0.6) !important;
+  border-bottom: 1px solid rgba(186, 230, 253, 0.2) !important;
+}
+
+/* 亮色主题筛选标签 */
+.light .tag {
+  background: rgba(14, 165, 233, 0.08) !important;
+  color: #0369a1 !important;
+  border: 1px solid rgba(186, 230, 253, 0.3) !important;
+}
+
+.light .tag.bg-primary\/20 {
+  background: rgba(14, 165, 233, 0.15) !important;
+  color: #0284c7 !important;
+  border-color: rgba(14, 165, 233, 0.3) !important;
+}
+
+/* 亮色主题状态指示器 */
+.light .status-indicator {
+  background: rgba(34, 197, 94, 0.15) !important;
+  color: #16a34a !important;
+}
+
+/* 亮色主题加载和空状态 */
+.light .loading-state,
+.light .empty-state {
+  background: rgba(248, 250, 252, 0.6) !important;
+  border: 1px solid rgba(186, 230, 253, 0.3) !important;
+  border-radius: 12px;
+}
+
+/* 亮色主题网格布局背景 */
+.light .video-grid {
+  background: rgba(241, 245, 249, 0.3) !important;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+/* ========================================
+   亮色主题通用优化
+   ======================================== */
+
+/* 亮色主题滚动条样式（所有页面） */
+.light ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.light ::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.5);
+  border-radius: 4px;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 4px;
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.5);
+}
+
+/* 亮色主题下拉选择框 */
+.light select {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(186, 230, 253, 0.4) !important;
+  color: #0c4a6e !important;
+}
+
+.light select:focus {
+  border-color: #0ea5e9 !important;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15) !important;
+}
+
+.light select option {
+  background: #ffffff !important;
+  color: #0c4a6e !important;
+}
+
+/* 亮色主题按钮图标 */
+.light .btn-primary i,
+.light .btn-secondary i {
+  color: inherit;
+}
+
+/* 亮色主题链接 */
+.light a {
+  color: #0284c7;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.light a:hover {
+  color: #0891b2;
+}
+
+/* 亮色主题分隔线 */
+.light hr,
+.light .divider {
+  border-color: rgba(186, 230, 253, 0.3) !important;
+}
+
+/* 亮色主题徽章和标签 */
+.light .badge,
+.light .tag {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* 亮色主题响应式优化 */
+@media (max-width: 768px) {
+  .light .meeting-card,
+  .light .stat-card,
+  .light .feature-card {
+    background: rgba(255, 255, 255, 0.98) !important;
+  }
+
+  .light .camera-item {
+    background: rgba(255, 255, 255, 0.95) !important;
+  }
+}
+
+/* 亮色主题动画优化 */
+.light .fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 亮色主题焦点样式 */
+.light *:focus-visible {
+  outline: 2px solid #0ea5e9;
+  outline-offset: 2px;
+}
+
+/* 亮色主题禁用状态 */
+.light button:disabled,
+.light input:disabled,
+.light select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: rgba(241, 245, 249, 0.5) !important;
+}

@@ -1,0 +1,159 @@
+/* ========================================
+   主题 CSS 变量
+   ======================================== */
+
+/* 默认（暗色主题） */
+:root,
+:root.dark {
+  /* 主色 */
+  --color-primary: #3b82f6;
+  --color-primary-light: #60a5fa;
+  --color-primary-dark: #2563eb;
+  --color-primary/5: rgba(59, 130, 246, 0.05);
+  --color-primary/20: rgba(59, 130, 246, 0.2);
+  --color-primary/30: rgba(59, 130, 246, 0.3);
+
+  /* 强调色 */
+  --color-accent: #8b5cf6;
+  --color-accent-light: #a78bfa;
+  --color-accent/20: rgba(139, 92, 246, 0.2);
+
+  /* 警告色 */
+  --color-warning: #f59e0b;
+
+  /* 背景色 */
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-tertiary: #334155;
+  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+
+  /* 文本色 */
+  --text-primary: rgba(255, 255, 255, 0.95);
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-tertiary: rgba(255, 255, 255, 0.5);
+  --text-quaternary: rgba(255, 255, 255, 0.4);
+
+  /* 边框色 */
+  --border-primary: rgba(255, 255, 255, 0.1);
+  --border-secondary: rgba(255, 255, 255, 0.05);
+
+  /* 玻璃效果 */
+  --glass-bg: rgba(30, 41, 59, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: rgba(0, 0, 0, 0.3);
+
+  /* 悬停效果 */
+  --hover-bg: rgba(255, 255, 255, 0.05);
+  --hover-border: rgba(255, 255, 255, 0.2);
+}
+
+/* 亮色主题 */
+:root.light {
+  /* 主色 - 深蓝商务风格 */
+  --color-primary: #0f4c81;
+  --color-primary-light: #1a5c8a;
+  --color-primary-dark: #0a3d6b;
+  --color-primary/5: rgba(15, 76, 129, 0.05);
+  --color-primary/20: rgba(15, 76, 129, 0.2);
+  --color-primary/30: rgba(15, 76, 129, 0.3);
+
+  /* 强调色 - 深绿（专业感） */
+  --color-accent: #059669;
+  --color-accent-light: #047857;
+  --color-accent/20: rgba(5, 150, 105, 0.2);
+
+  /* 警告色 - 深橙 */
+  --color-warning: #d97706;
+
+  /* 背景色 - 纯净白色系 */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f9fafb;
+  --bg-tertiary: #f3f4f6;
+  --bg-gradient: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+
+  /* 文本色 - 深灰系 */
+  --text-primary: #1a1a1a;
+  --text-secondary: #525252;
+  --text-tertiary: #737373;
+  --text-quaternary: #a3a3a3;
+
+  /* 边框色 - 浅灰 */
+  --border-primary: #e5e7eb;
+  --border-secondary: #f3f4f6;
+
+  /* 玻璃效果 - 极简 */
+  --glass-bg: rgba(255, 255, 255, 0.95);
+  --glass-border: rgba(22, 163, 74, 0.15);
+  --glass-shadow: rgba(0, 0, 0, 0.06);
+
+  /* 悬停效果 */
+  --hover-bg: rgba(0, 0, 0, 0.03);
+  --hover-border: #d1d5db;
+}
+
+/* ========================================
+   通用主题类
+   ======================================== */
+
+.bg-primary { background-color: var(--bg-primary); }
+.bg-secondary { background-color: var(--bg-secondary); }
+.bg-tertiary { background-color: var(--bg-tertiary); }
+.bg-gradient { background: var(--bg-gradient); }
+
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-tertiary { color: var(--text-tertiary); }
+
+.border-primary { border-color: var(--border-primary); }
+.border-secondary { border-color: var(--border-secondary); }
+
+.glass-effect {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 32px var(--glass-shadow);
+}
+
+/* ========================================
+   滚动条样式
+   ======================================== */
+
+/* 暗色主题滚动条 */
+:root.dark ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+:root.dark ::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+}
+
+:root.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+:root.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 亮色主题滚动条 */
+:root.light ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+:root.light ::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.05);
+  border-radius: 3px;
+}
+
+:root.light ::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.2);
+  border-radius: 3px;
+}
+
+:root.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.3);
+}
